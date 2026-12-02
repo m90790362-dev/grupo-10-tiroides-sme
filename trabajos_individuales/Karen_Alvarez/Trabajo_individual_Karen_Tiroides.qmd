@@ -1,0 +1,32 @@
+---
+title: "Trabajo individual: riesgo y recurrencia en tiroides"
+author: "Álvarez Muchica Karen Magaly"
+lang: es
+format: html
+---
+
+**Curso:** Sistematización y métodos estadísticos  
+**Docente:** Dr. Castro López, Segundo Vicente  
+**Sección:** Jueves
+
+## Objetivo
+
+Evaluar la asociación entre el riesgo clínico y la recurrencia registrada en la base `tiroides.csv`.
+
+```{r}
+base <- read.csv("../../data/tiroides.csv", check.names = FALSE)
+names(base)[1] <- "Edad"
+datos <- base[complete.cases(base[c("Riesgo", "Recurrencia")]), c("Riesgo", "Recurrencia")]
+tabla <- table(datos$Riesgo, datos$Recurrencia)
+prueba <- chisq.test(tabla, correct = FALSE)
+knitr::kable(tabla)
+knitr::kable(data.frame(chi_cuadrado = unname(prueba$statistic), gl = unname(prueba$parameter), valor_p = prueba$p.value), digits = 3)
+```
+
+### Interpretación
+
+H0 plantea independencia entre riesgo y recurrencia. Con α = 0,05, un valor p menor que 0,05 lleva a rechazar H0. La V de Cramér puede añadirse para resumir la intensidad.
+
+## Conclusión
+
+El análisis describe la asociación observada en la base y no demuestra causalidad clínica.
