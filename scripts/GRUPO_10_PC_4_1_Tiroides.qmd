@@ -1,0 +1,20 @@
+---
+title: "GRUPO 10 PC 4.1 Tiroides"
+author: "Grupo 10"
+format: html
+---
+
+## Objetivo
+
+Describir la base tiroides y evaluar la asociación entre riesgo clínico y recurrencia.
+
+```{r}
+base <- read.csv("../data/tiroides.csv", check.names = FALSE)
+names(base)[1] <- "Edad"
+tabla <- table(base$Riesgo, base$Recurrencia)
+knitr::kable(tabla, caption = "Riesgo y recurrencia")
+prueba <- chisq.test(tabla, correct = FALSE)
+knitr::kable(data.frame(Chi_cuadrado = unname(prueba$statistic), gl = unname(prueba$parameter), valor_p = prueba$p.value), digits = 3)
+```
+
+La prueba chi-cuadrado contrasta la independencia entre riesgo y recurrencia con α = 0,05.
