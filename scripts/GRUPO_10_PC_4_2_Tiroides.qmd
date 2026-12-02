@@ -1,0 +1,21 @@
+---
+title: "GRUPO 10 PC 4.2 Tiroides"
+author: "Grupo 10"
+format: html
+---
+
+## Objetivo
+
+Explorar la edad y su relación con la recurrencia registrada.
+
+```{r}
+base <- read.csv("../data/tiroides.csv", check.names = FALSE)
+names(base)[1] <- "Edad"
+datos <- base[complete.cases(base[c("Edad", "Recurrencia")]), c("Edad", "Recurrencia")]
+resumen <- aggregate(Edad ~ Recurrencia, data = datos, FUN = function(x) c(n = length(x), media = mean(x), sd = sd(x)))
+knitr::kable(resumen, digits = 2)
+prueba <- t.test(Edad ~ Recurrencia, data = datos)
+knitr::kable(data.frame(valor_p = prueba$p.value, diferencia = unname(diff(prueba$estimate))), digits = 3)
+```
+
+La prueba t de Welch compara medias sin suponer varianzas iguales.
